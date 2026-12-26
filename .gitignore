@@ -1,0 +1,13 @@
+# Personal settings and backups, never publish
+data/
+report.txt*
+
+# Build output; Pulse.exe belongs in a release
+*.exe
+src/obj/
+
+# Folder icon for this copy only
+desktop.ini
+
+# Claude Code
+.claude/

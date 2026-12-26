@@ -1,0 +1,644 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:p="clr-namespace:PulseApp;assembly=Pulse"
+        Title="Pulse" Width="1080" Height="720" MinWidth="980" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Background="#101214" Foreground="#F2F0EB"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <SolidColorBrush x:Key="Rail" Color="#0B0D0E"/>
+    <SolidColorBrush x:Key="Card" Color="#181B1E"/>
+    <SolidColorBrush x:Key="Line" Color="#2A2F33"/>
+    <SolidColorBrush x:Key="Ink" Color="#F2F0EB"/>
+    <SolidColorBrush x:Key="Muted" Color="#99A1A7"/>
+    <SolidColorBrush x:Key="Hot" Color="#FF7A1A"/>
+    <SolidColorBrush x:Key="Good" Color="#5BD6A2"/>
+    <FontFamily x:Key="Dial">Bahnschrift, Segoe UI</FontFamily>
+
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate><Rectangle Margin="-3" RadiusX="8" RadiusY="8" Stroke="#F2F0EB" StrokeThickness="2"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="#24292D"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Caption" TargetType="Button">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#24292D"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="GroupName" Value="nav"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Background="Transparent" CornerRadius="6" Padding="14,10"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Ink}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="#22272A"/>
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="T" Width="46" Height="26" CornerRadius="13" Background="#33393E">
+              <Ellipse x:Name="K" Width="18" Height="18" Fill="#C9CED2" HorizontalAlignment="Left" Margin="4,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="T" Property="Background" Value="{StaticResource Good}"/>
+                <Setter TargetName="K" Property="Fill" Value="#0F2A1F"/>
+                <Setter TargetName="K" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="T" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="GroupName" Value="shape"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Background="#24292D" CornerRadius="6" Padding="14,8"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Ink}"/><Setter Property="Foreground" Value="#14171A"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Swatch" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="GroupName" Value="color"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" Width="38" Height="38" CornerRadius="19" BorderThickness="3" BorderBrush="Transparent" Background="Transparent">
+              <Ellipse Margin="3" Fill="{TemplateBinding Background}" Stroke="#4A535A" StrokeThickness="1"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Slider">
+      <Setter Property="IsSnapToTickEnabled" Value="True"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Height="24" Background="Transparent">
+              <Border Height="4" CornerRadius="2" Background="#33393E"/>
+              <Track x:Name="PART_Track">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="18" Height="18" Fill="{StaticResource Hot}"/></ControlTemplate></Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+            <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Rainbow" TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Height="26" Background="Transparent">
+              <Border Height="12" CornerRadius="6" Margin="3,0">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF0000" Offset="0"/><GradientStop Color="#FFFF00" Offset="0.167"/><GradientStop Color="#00FF00" Offset="0.333"/>
+                    <GradientStop Color="#00FFFF" Offset="0.5"/><GradientStop Color="#0000FF" Offset="0.667"/><GradientStop Color="#FF00FF" Offset="0.833"/><GradientStop Color="#FF0000" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <Track x:Name="PART_Track">
+                <Track.Thumb>
+                  <Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="20" Height="20" Fill="#F2F0EB" Stroke="#14171A" StrokeThickness="3"/></ControlTemplate></Thumb.Template></Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Ink}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="#24292D" CornerRadius="6" Padding="8,7" BorderThickness="1" BorderBrush="Transparent"><ScrollViewer x:Name="PART_ContentHost"/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Border Background="#3A4147" CornerRadius="3" Margin="4,0,0,0"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="H1" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Dial}"/>
+      <Setter Property="FontSize" Value="30"/>
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Dial}"/>
+      <Setter Property="FontSize" Value="19"/>
+    </Style>
+    <Style x:Key="Sub" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="20"/>
+    </Style>
+    <Style x:Key="Panel" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Card}"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="20"/>
+    </Style>
+    <Style x:Key="Row" TargetType="Border">
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="0,0,0,1"/>
+      <Setter Property="Padding" Value="0,14"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid x:Name="Root" Background="#101214">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <Border Background="{StaticResource Rail}">
+      <DockPanel Margin="16,22,16,18">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,0,0,30">
+          <Path Data="M0,12 L7,12 L11,2 L17,22 L21,12 L28,12" Stroke="{StaticResource Hot}" StrokeThickness="3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+          <TextBlock Text="Pulse" FontFamily="{StaticResource Dial}" FontSize="25" Margin="12,0,0,0"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <TextBlock x:Name="PowerText" Style="{StaticResource Sub}" FontSize="13" Margin="12,0,0,12"/>
+          <Button x:Name="ResetAll" Content="Alles zurücksetzen"/>
+        </StackPanel>
+        <StackPanel>
+          <RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Content="Cockpit" IsChecked="True"/>
+          <RadioButton x:Name="NavTweaks" Style="{StaticResource Nav}" Content="Booster"/>
+          <RadioButton x:Name="NavNet" Style="{StaticResource Nav}" Content="Netz"/>
+          <RadioButton x:Name="NavGames" Style="{StaticResource Nav}" Content="Spiele"/>
+          <RadioButton x:Name="NavCross" Style="{StaticResource Nav}" Content="Crosshair"/>
+          <RadioButton x:Name="NavRam" Style="{StaticResource Nav}" Content="RAM und Autostart"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="32,44,32,28">
+      <Grid x:Name="PageHome">
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Panel}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="CPU" Style="{StaticResource H2}"/>
+              <TextBlock x:Name="CpuName" DockPanel.Dock="Top" Style="{StaticResource Sub}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+              <p:Spark x:Name="CpuSpark" DockPanel.Dock="Bottom" Height="54"/>
+              <TextBlock x:Name="CpuInfo" DockPanel.Dock="Bottom" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+              <p:Gauge x:Name="CpuGauge"/>
+            </DockPanel>
+          </Border>
+          <Border Grid.Column="2" Style="{StaticResource Panel}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="GPU" Style="{StaticResource H2}"/>
+              <TextBlock x:Name="GpuName" DockPanel.Dock="Top" Style="{StaticResource Sub}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+              <p:Spark x:Name="GpuSpark" DockPanel.Dock="Bottom" Height="54"/>
+              <TextBlock x:Name="GpuInfo" DockPanel.Dock="Bottom" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+              <p:Gauge x:Name="GpuGauge"/>
+            </DockPanel>
+          </Border>
+          <Border Grid.Column="4" Style="{StaticResource Panel}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="RAM" Style="{StaticResource H2}"/>
+              <TextBlock x:Name="RamName" DockPanel.Dock="Top" Style="{StaticResource Sub}" FontSize="13"/>
+              <p:Spark x:Name="RamSpark" DockPanel.Dock="Bottom" Height="54"/>
+              <TextBlock x:Name="RamInfo" DockPanel.Dock="Bottom" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+              <p:Gauge x:Name="RamGauge"/>
+            </DockPanel>
+          </Border>
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,16,0,0" Padding="24,22">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <RadioButton x:Name="ProfileCool" GroupName="profile" Style="{StaticResource Chip}" Content="Kühl und konstant"/>
+                <RadioButton x:Name="ProfileMax" GroupName="profile" Style="{StaticResource Chip}" Content="Maximale Leistung"/>
+              </StackPanel>
+              <TextBlock x:Name="BoostTitle" FontFamily="{StaticResource Dial}" FontSize="24"/>
+              <TextBlock x:Name="BoostText" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+            </StackPanel>
+            <Button x:Name="Boost" Grid.Column="1" Background="{StaticResource Hot}" Foreground="#1B0D02" FontFamily="{StaticResource Dial}" FontSize="20" Padding="34,16" VerticalAlignment="Center" Content="Boost starten"/>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <DockPanel x:Name="PageTweaks" Visibility="Collapsed">
+        <TextBlock DockPanel.Dock="Top" Text="Booster" Style="{StaticResource H1}"/>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,6,0,14" Text="Vor jeder Änderung sichert Pulse den alten Wert. Schalter aus heißt: alles wie vorher."/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel Margin="0,0,12,0">
+            <ItemsControl x:Name="TweakList" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource Row}">
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="170"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Area}" FontFamily="{StaticResource Dial}" FontSize="16" Foreground="{StaticResource Hot}"/>
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Desc}" Style="{StaticResource Sub}" Margin="0,3,0,0"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" Margin="24,1,12,0">
+                        <TextBlock Text="{Binding State}"/>
+                        <TextBlock Text="{Binding Effect, StringFormat=Wirkung: {0}}" Style="{StaticResource Sub}" FontSize="13"/>
+                      </StackPanel>
+                      <CheckBox Grid.Column="3" Style="{StaticResource Switch}" Tag="tweak" VerticalAlignment="Center" IsChecked="{Binding IsOn, Mode=OneWay}" IsEnabled="{Binding CanToggle}" AutomationProperties.Name="{Binding Title}"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid Margin="0,16,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="GPU" FontFamily="{StaticResource Dial}" FontSize="16" Foreground="{StaticResource Hot}"/>
+              <StackPanel Grid.Column="1" Margin="0,0,24,0">
+                <TextBlock FontSize="16" FontWeight="SemiBold"><Run Text="GPU-Planung durch Hardware: "/><Run x:Name="Hags"/></TextBlock>
+                <TextBlock Style="{StaticResource Sub}" Margin="0,3,0,0" Text="Gilt für das ganze System und braucht einen Neustart. Pulse zeigt es nur an, umschalten kannst du es in Windows."/>
+              </StackPanel>
+              <Button x:Name="OpenGraphics" Grid.Column="2" Content="In Windows öffnen" VerticalAlignment="Center"/>
+            </Grid>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,16"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <TextBlock Text="Bild" FontFamily="{StaticResource Dial}" FontSize="16" Foreground="{StaticResource Hot}"/>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Konstante FPS: Limit im Spiel setzen" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Sub}" Margin="0,3,0,0" Text="Das stärkste Mittel gegen Schwankungen und Hitze. Nimm einen Wert, den dein PC immer schafft, zum Beispiel 144 oder 120. Pulse ändert nichts an Spielen, deshalb stellst du das im Spiel selbst ein."/>
+              </StackPanel>
+            </Grid>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,16"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Bild" FontFamily="{StaticResource Dial}" FontSize="16" Foreground="{StaticResource Hot}"/>
+              <StackPanel Grid.Column="1" Margin="0,0,24,0">
+                <TextBlock FontSize="16" FontWeight="SemiBold"><Run Text="Bildwiederholrate: "/><Run x:Name="Hertz"/></TextBlock>
+                <TextBlock Style="{StaticResource Sub}" Margin="0,3,0,0" Text="Mehr Hertz macht jedes Spiel sichtbar flüssiger. Windows fragt nach dem Umstellen, ob das Bild passt."/>
+              </StackPanel>
+              <Button x:Name="OpenDisplay" Grid.Column="2" Content="In Windows öffnen" VerticalAlignment="Center"/>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+
+      <ScrollViewer x:Name="PageNet" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,24,0">
+              <TextBlock Text="Netz" Style="{StaticResource H1}"/>
+              <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,18" Text="Findet heraus, was deine Downloads und deinen Ping bremst. Der Test lädt 6 Sekunden lang mit vollem Tempo von Cloudflare, höchstens 250 MB. Starte ihn nicht mitten im Spiel."/>
+            </StackPanel>
+            <Button x:Name="NetTest" Grid.Column="1" Background="{StaticResource Hot}" Foreground="#1B0D02" FontWeight="SemiBold" Padding="18,10" VerticalAlignment="Top" Margin="0,4,0,0" Content="Verbindung testen"/>
+          </Grid>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Panel}">
+              <StackPanel>
+                <TextBlock x:Name="NetKind" Style="{StaticResource H2}" Text="Verbindung"/>
+                <TextBlock x:Name="NetInfo" Style="{StaticResource Sub}" FontSize="13" Margin="0,2,0,16"/>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock x:Name="NetDown" Text="–" FontFamily="{StaticResource Dial}" FontSize="44"/>
+                    <TextBlock Text="Mbit/s Download jetzt" Style="{StaticResource Sub}" FontSize="13"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="NetUp" Text="–" FontFamily="{StaticResource Dial}" FontSize="44"/>
+                    <TextBlock Text="Mbit/s Upload jetzt" Style="{StaticResource Sub}" FontSize="13"/>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Panel}">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                <TextBlock Text="Bis zum Router" VerticalAlignment="Center"/>
+                <TextBlock x:Name="NetRouter" Grid.Column="1" Text="–" FontFamily="{StaticResource Dial}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="1" Text="Bis ins Internet" VerticalAlignment="Center"/>
+                <TextBlock x:Name="NetPing" Grid.Row="1" Grid.Column="1" Text="–" FontFamily="{StaticResource Dial}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="2" Text="Ping beim Download" VerticalAlignment="Center"/>
+                <TextBlock x:Name="NetLoaded" Grid.Row="2" Grid.Column="1" Text="–" FontFamily="{StaticResource Dial}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="3" Text="Download-Tempo" VerticalAlignment="Center"/>
+                <TextBlock x:Name="NetSpeed" Grid.Row="3" Grid.Column="1" Text="–" FontFamily="{StaticResource Dial}" FontSize="20" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+          </Grid>
+          <ItemsControl x:Name="NetAdvice" Focusable="False" Margin="0,16,0,4">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate><TextBlock Text="{Binding}" FontSize="15" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,8"/></DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl x:Name="NetList" Focusable="False"/>
+          <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Netz" FontFamily="{StaticResource Dial}" FontSize="16" Foreground="{StaticResource Hot}"/>
+            <StackPanel Grid.Column="1" Margin="0,0,24,0">
+              <TextBlock Text="Windows-Updates begrenzen" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Sub}" Margin="0,3,0,0" Text="Dort legst du fest, wie viel Tempo Updates nehmen dürfen und ob dein PC sie an fremde PCs weitergibt."/>
+            </StackPanel>
+            <Button x:Name="OpenDelivery" Grid.Column="2" Content="In Windows öffnen" VerticalAlignment="Center"/>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+
+      <DockPanel x:Name="PageGames" Visibility="Collapsed">
+        <Grid DockPanel.Dock="Top">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,24,0">
+            <TextBlock Text="Spiele" Style="{StaticResource H1}"/>
+            <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,14" Text="Dein PC kann zwei Grafikchips haben. Hier legst du fest, dass ein Spiel immer den starken nimmt. Das Spiel selbst fasst Pulse nicht an."/>
+          </StackPanel>
+          <Button x:Name="AddGame" Grid.Column="1" Background="{StaticResource Hot}" Foreground="#1B0D02" FontWeight="SemiBold" Padding="18,10" VerticalAlignment="Top" Content="Spiel hinzufügen"/>
+        </Grid>
+        <Grid>
+          <TextBlock x:Name="NoGames" Style="{StaticResource Sub}" FontSize="15" Margin="0,18" Text="Noch kein Spiel dabei. Klick auf „Spiel hinzufügen“ und wähl die .exe des Spiels aus."/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ItemsControl x:Name="GameList" Focusable="False" Margin="0,0,12,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource Row}">
+                    <DockPanel>
+                      <Button DockPanel.Dock="Right" Tag="game" Content="Entfernen" VerticalAlignment="Center"/>
+                      <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding Path}" Style="{StaticResource Sub}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </DockPanel>
+
+      <Grid x:Name="PageRam" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="36"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top">
+            <Button x:Name="ReloadRam" DockPanel.Dock="Right" Content="Aktualisieren" VerticalAlignment="Center"/>
+            <TextBlock Text="RAM" Style="{StaticResource H1}"/>
+          </DockPanel>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,6,0,10" Text="Was gerade am meisten Speicher belegt. „Schließen“ ist wie ein Klick auf das X, die App kann noch nach dem Speichern fragen."/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ItemsControl x:Name="AppList" Focusable="False" Margin="0,0,12,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource Row}" Padding="0,10">
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="76"/><ColumnDefinition Width="98"/></Grid.ColumnDefinitions>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}"/>
+                        <ProgressBar Height="4" Margin="0,8,0,0" Maximum="100" Value="{Binding Share, Mode=OneWay}">
+                          <ProgressBar.Template>
+                            <ControlTemplate TargetType="ProgressBar">
+                              <Grid><Border x:Name="PART_Track" Background="#24292D" CornerRadius="2"/><Border x:Name="PART_Indicator" Background="{StaticResource Hot}" CornerRadius="2" HorizontalAlignment="Left"/></Grid>
+                            </ControlTemplate>
+                          </ProgressBar.Template>
+                        </ProgressBar>
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Text="{Binding Size}" FontFamily="{StaticResource Dial}" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      <Button Grid.Column="2" Tag="close" Content="{Binding CloseText}" Padding="8,6" Margin="12,0,0,0" FontSize="13" VerticalAlignment="Center">
+                        <Button.Style>
+                          <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Style.Triggers><DataTrigger Binding="{Binding CanClose}" Value="False"><Setter Property="Visibility" Value="Hidden"/></DataTrigger></Style.Triggers>
+                          </Style>
+                        </Button.Style>
+                      </Button>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+        <DockPanel Grid.Column="2">
+          <TextBlock DockPanel.Dock="Top" Text="Autostart" Style="{StaticResource H1}"/>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,6,0,10" Text="Was nicht mitstartet, belegt auch keinen RAM. Gilt ab der nächsten Anmeldung."/>
+          <Button x:Name="OpenStartup" DockPanel.Dock="Bottom" Margin="0,14,0,0" Content="Weitere Autostart-Apps in Windows"/>
+          <Grid>
+            <TextBlock x:Name="NoStartup" Style="{StaticResource Sub}" Margin="0,14" Text="Hier startet nichts automatisch mit."/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+              <ItemsControl x:Name="StartupList" Focusable="False" Margin="0,0,12,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource Row}" Padding="0,10">
+                      <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" Tag="startup" VerticalAlignment="Center" IsChecked="{Binding IsOn, Mode=OneWay}" AutomationProperties.Name="{Binding Name}"/>
+                        <StackPanel Margin="0,0,14,0">
+                          <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}"/>
+                          <TextBlock Text="{Binding State}" Style="{StaticResource Sub}" FontSize="13"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </DockPanel>
+      </Grid>
+
+      <DockPanel x:Name="PageCross" Visibility="Collapsed">
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,18">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,24,0">
+            <TextBlock Text="Crosshair" Style="{StaticResource H1}"/>
+            <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0" Text="Ein winziges Fenster in der Bildschirmmitte. Es fängt keine Klicks ab und wird nur neu gezeichnet, wenn du etwas änderst. Funktioniert im Fenster und im randlosen Vollbild."/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <TextBlock x:Name="CrossState" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+              <CheckBox x:Name="CrossOn" Style="{StaticResource Switch}" AutomationProperties.Name="Crosshair anzeigen"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+              <TextBlock Text="Bleibt an, wenn Pulse zu ist" Foreground="{StaticResource Ink}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+              <CheckBox x:Name="CrossStay" Style="{StaticResource Switch}" AutomationProperties.Name="Bleibt an, wenn Pulse geschlossen wird"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Sub}" Margin="0,16,0,0" Text="Manche Spiele und Turniere verbieten Overlays. Schau vor Ranglisten-Spielen in die Regeln."/>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="32"/><ColumnDefinition Width="1.1*"/></Grid.ColumnDefinitions>
+          <Border CornerRadius="10">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#1F2A24" Offset="0"/><GradientStop Color="#1F2A24" Offset="0.5"/>
+                <GradientStop Color="#B9C3BE" Offset="0.5"/><GradientStop Color="#B9C3BE" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <Grid ClipToBounds="True">
+              <p:CrossView x:Name="CrossPreview" Zoom="3"/>
+              <TextBlock Text="Vorschau, 3-fach vergrößert" FontSize="13" Foreground="#B5BFBA" Margin="14,12"/>
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="4,0,6,0">
+              <TextBlock Text="Form" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+              <WrapPanel x:Name="CrossShapes">
+                <RadioButton Style="{StaticResource Chip}" Tag="shape" Content="Kreuz"/>
+                <RadioButton Style="{StaticResource Chip}" Tag="shape" Content="Kreuz mit Punkt"/>
+                <RadioButton Style="{StaticResource Chip}" Tag="shape" Content="T-Form"/>
+                <RadioButton Style="{StaticResource Chip}" Tag="shape" Content="Punkt"/>
+                <RadioButton Style="{StaticResource Chip}" Tag="shape" Content="Kreis"/>
+              </WrapPanel>
+              <TextBlock Text="Farbe" Style="{StaticResource H2}" Margin="0,14,0,10"/>
+              <WrapPanel x:Name="CrossColors">
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#39FF6A" AutomationProperties.Name="Neongrün" ToolTip="Neongrün"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#00C853" AutomationProperties.Name="Grün" ToolTip="Grün"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#B6FF00" AutomationProperties.Name="Limette" ToolTip="Limette"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FFE83B" AutomationProperties.Name="Gelb" ToolTip="Gelb"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FFB300" AutomationProperties.Name="Bernstein" ToolTip="Bernstein"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FF7A1A" AutomationProperties.Name="Orange" ToolTip="Orange"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FF3B3B" AutomationProperties.Name="Rot" ToolTip="Rot"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FF4FD8" AutomationProperties.Name="Pink" ToolTip="Pink"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FF00FF" AutomationProperties.Name="Magenta" ToolTip="Magenta"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#B388FF" AutomationProperties.Name="Flieder" ToolTip="Flieder"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#7C4DFF" AutomationProperties.Name="Violett" ToolTip="Violett"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#3D7BFF" AutomationProperties.Name="Blau" ToolTip="Blau"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#22E6FF" AutomationProperties.Name="Türkis" ToolTip="Türkis"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#9BFFE0" AutomationProperties.Name="Mint" ToolTip="Mint"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#FFFFFF" AutomationProperties.Name="Weiß" ToolTip="Weiß"/>
+                <RadioButton Style="{StaticResource Swatch}" Tag="color" Background="#000000" AutomationProperties.Name="Schwarz" ToolTip="Schwarz"/>
+              </WrapPanel>
+              <Grid Margin="0,4,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
+                <Slider x:Name="CrossHue" Style="{StaticResource Rainbow}" Maximum="359" TickFrequency="1" VerticalAlignment="Center" AutomationProperties.Name="Eigene Farbe"/>
+                <TextBox x:Name="CrossHex" Grid.Column="1" Margin="14,0,0,0" MaxLength="7" AutomationProperties.Name="Farbcode"/>
+              </Grid>
+              <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="84"/><ColumnDefinition/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="40"/><RowDefinition Height="40"/><RowDefinition Height="40"/></Grid.RowDefinitions>
+                <TextBlock Text="Größe" VerticalAlignment="Center"/>
+                <Slider x:Name="CrossSize" Grid.Column="1" Minimum="2" Maximum="40" TickFrequency="1" VerticalAlignment="Center" AutomationProperties.Name="Größe"/>
+                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=CrossSize, StringFormat={}{0} px}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="1" Text="Dicke" VerticalAlignment="Center"/>
+                <Slider x:Name="CrossThick" Grid.Row="1" Grid.Column="1" Minimum="2" Maximum="10" TickFrequency="2" VerticalAlignment="Center" AutomationProperties.Name="Dicke"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Value, ElementName=CrossThick, StringFormat={}{0} px}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="2" Text="Abstand" VerticalAlignment="Center"/>
+                <Slider x:Name="CrossGap" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="20" TickFrequency="1" VerticalAlignment="Center" AutomationProperties.Name="Abstand"/>
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Value, ElementName=CrossGap, StringFormat={}{0} px}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="3" Text="Umriss" VerticalAlignment="Center"/>
+                <CheckBox x:Name="CrossOutline" Grid.Row="3" Grid.Column="1" Style="{StaticResource Switch}" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="Schwarzer Umriss"/>
+              </Grid>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </DockPanel>
+
+      <Border x:Name="Toast" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="#F2F0EB" CornerRadius="8" Padding="18,12" MaxWidth="620">
+        <TextBlock x:Name="ToastText" Foreground="#14171A" TextWrapping="Wrap"/>
+      </Border>
+    </Grid>
+
+    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button x:Name="Min" Style="{StaticResource Caption}" Content="&#xE921;" AutomationProperties.Name="Minimieren"/>
+      <Button x:Name="Max" Style="{StaticResource Caption}" Content="&#xE922;" AutomationProperties.Name="Maximieren"/>
+      <Button x:Name="Quit" Style="{StaticResource Caption}" Content="&#xE8BB;" AutomationProperties.Name="Schließen"/>
+    </StackPanel>
+  </Grid>
+</Window>

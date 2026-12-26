@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Pulse herunterladen">
+<rect width="320" height="64" rx="10" fill="#FF7A1A"/>
+<path d="M36 18v20m-9-9 9 9 9-9M24 46h24" fill="none" stroke="#1B0D02" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="40" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="600" fill="#1B0D02">Pulse herunterladen</text>
+</svg>
