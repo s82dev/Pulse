@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse für Windows 11</title>
 <meta name="description" content="Kleines Tuning-Tool für Windows 11: Live-Anzeigen für CPU, GPU und RAM, umkehrbare Booster und ein sparsames Crosshair. Ohne Admin-Rechte, ohne Installation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulse für Windows 11">
+<meta property="og:description" content="Live-Anzeigen, umkehrbare Booster und ein Crosshair. Kostenlos und ohne Installation.">
+<meta property="og:url" content="https://s82dev.github.io/Pulse/">
+<meta property="og:image" content="https://s82dev.github.io/Pulse/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101214">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -14,14 +22,14 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 h1,h2,dt,.logo,.get{font-family:var(--dial);font-weight:600}
-h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;max-width:17ch;text-wrap:balance}
+h1{font-size:clamp(34px,4.9vw,60px);line-height:1.05}
 h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;text-wrap:balance}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
 img{display:block;width:100%;height:auto}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
 .band>*{max-width:1180px;margin-inline:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px,calc((100% - 1180px)/2))}
 .logo{display:flex;align-items:center;gap:12px;font-size:25px;text-decoration:none}
 .logo svg{width:32px;fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 nav{display:flex;gap:22px}
@@ -45,7 +53,6 @@ dd{color:var(--muted);max-width:68ch}
 .shapes svg{width:min(100%,110px);stroke:#39ff6a;stroke-width:4;fill:none;paint-order:stroke}
 .shapes .o{stroke:#000;stroke-width:7}
 .lead{margin-top:14px;color:var(--muted);max-width:66ch}
-.band>.lead{max-width:1180px;padding-right:max(0px,calc(100% - 66ch))}
 .not{background:var(--hot);color:var(--burnt)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 64px}
 .not p{margin-top:16px}
@@ -57,9 +64,10 @@ ol{padding-left:1.3em;display:grid;gap:16px}
 ol li::marker{color:var(--hot);font-family:var(--dial)}
 .warn{margin-top:28px;padding:22px 24px;border-radius:12px;background:var(--card)}
 .warn p+p{margin-top:10px}
-footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px max(5vw,16px);background:var(--rail);color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px max(5vw,16px,calc((100% - 1180px)/2));background:var(--rail);color:var(--muted)}
 footer a{padding:8px 0}
 @media(max-width:760px){
+  h1{font-size:clamp(28px,9.2vw,56px)}
   .intro,.split{grid-template-columns:minmax(0,1fr)}
   dl div{grid-template-columns:minmax(0,1fr)}
   .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -80,11 +88,11 @@ footer a{padding:8px 0}
 <main id="top">
 <section class="band hero">
   <div class="intro">
-    <h1>Stell Windows 11 aufs Spielen ein. Und wieder zurück.</h1>
+    <h1>Stell Windows&nbsp;11<br>aufs Spielen ein.<br>Und wieder zurück.</h1>
     <div>
       <p>Pulse zeigt live, was CPU, GPU und RAM leisten, schaltet sinnvolle Windows-Einstellungen um und merkt sich jeden alten Wert.</p>
-      <a class="get" href="https://github.com/s82dev/Pulse/releases/latest/download/Pulse.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 21h16"/></svg>Pulse herunterladen</a>
-      <small>Für Windows 11, rund 170 KB. Kostenlos, ohne Installation und ohne Admin-Rechte.</small>
+      <a class="get" id="get" href="https://github.com/s82dev/Pulse/releases/latest/download/Pulse.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 21h16"/></svg><span>Pulse herunterladen</span></a>
+      <small id="hint" aria-live="polite">Für Windows 11, rund 170 KB. Kostenlos, ohne Installation und ohne Admin-Rechte.</small>
     </div>
   </div>
   <figure>
@@ -106,8 +114,10 @@ footer a{padding:8px 0}
 </section>
 
 <section class="band">
-  <h2>Ein Crosshair, das man überall sieht</h2>
-  <p class="lead">Fünf Formen, freie Farbwahl und ein schwarzer Umriss für helle Karten. An und aus mit Strg+Alt+X. Es läuft als eigenes Programm mit rund 12 MB RAM und kann anbleiben, wenn Pulse zu ist.</p>
+  <div>
+    <h2>Ein Crosshair, das man überall sieht</h2>
+    <p class="lead">Fünf Formen, freie Farbwahl und ein schwarzer Umriss für helle Karten. An und aus mit Strg+Alt+X. Es läuft als eigenes Programm mit rund 12 MB RAM und kann anbleiben, wenn Pulse zu ist.</p>
+  </div>
   <div class="shapes">
     <figure><svg viewBox="0 0 80 80" aria-hidden="true"><path class="o" d="M40 14.500v17M40 48.500v17M14.500 40h17M48.500 40h17"/><path d="M40 16v14M40 50v14M16 40h14M50 40h14"/></svg><figcaption>Kreuz</figcaption></figure>
     <figure><svg viewBox="0 0 80 80" aria-hidden="true"><path class="o" d="M40 14.500v17M40 48.500v17M14.500 40h17M48.500 40h17M36.500 40h7"/><path d="M40 16v14M40 50v14M16 40h14M50 40h14M38 40h4"/></svg><figcaption>Kreuz mit Punkt</figcaption></figure>
@@ -161,5 +171,22 @@ footer a{padding:8px 0}
   <a href="https://github.com/s82dev/Pulse/issues">Fehler melden</a>
   <a href="https://github.com/s82dev/Pulse/blob/main/LICENSE">MIT-Lizenz</a>
 </footer>
+<script>
+// An .exe is useless on a phone, so there the button passes the link on to the PC instead.
+if (matchMedia('(pointer:coarse)').matches && !/Windows/.test(navigator.userAgent)) {
+  const get = document.getElementById('get'), hint = document.getElementById('hint'), url = 'https://s82dev.github.io/Pulse/';
+  const open = 'Pulse läuft nur auf Windows 11. Öffne am PC: s82dev.github.io/Pulse';
+  get.href = url;
+  get.querySelector('span').textContent = 'Link an den PC schicken';
+  hint.textContent = open;
+  get.addEventListener('click', async e => {
+    e.preventDefault();
+    try {
+      if (navigator.share) await navigator.share({ title: 'Pulse für Windows 11', url });
+      else { await navigator.clipboard.writeText(url); hint.textContent = 'Link kopiert. Schick ihn dir selbst und öffne ihn am PC.'; }
+    } catch (x) { hint.textContent = open; }
+  });
+}
+</script>
 </body>
 </html>
